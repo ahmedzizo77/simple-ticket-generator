@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>conference-ticket-generator-main</title>
+  </head>
+  <body>
+    <header>
+      <img src="/images/logo-full.svg" alt="logo" />
+    </header>
+    <!-- decoration of the background -->
+    <div class="bg-decorate">
+      <img src="./images/pattern-lines.svg" class="lines" alt="pattern lines" />
+      <img
+        src="./images/pattern-circle.svg"
+        class="left_circle"
+        alt="pattern circle" />
+
+      <img
+        src="./images/pattern-circle.svg"
+        class="right_circle"
+        alt="pattern circle" />
+      <img
+        src="./images/pattern-squiggly-line-top.svg"
+        class="line_top"
+        alt="line top" />
+      <img
+        src="./images/pattern-squiggly-line-bottom-desktop.svg"
+        class="line_bottom"
+        alt="line bottom" />
+      <div class="spotlight"></div>
+    </div>
+    <!-- end  -->
+    <main>
+      <!-- main text -->
+
+      <section class="form_section" id="form_section">
+        <div class="main_text">
+          <h1>your journey to coding conf 2026 stats here!</h1>
+          <h2>secure your spot at next year's biggest coding confernce</h2>
+        </div>
+        <!-- end -->
+
+        <!-- start the form section  -->
+        <form action="" id="form">
+          <!-- upload button -->
+          <label for="image_upload">Upload Image</label>
+          <label class="upload-btn">
+            <!-- icon upload -->
+            <span class="icon"
+              ><img src="./images/icon-upload.svg" alt="icon upload" />Drag and
+              drop or click to upload
+            </span>
+            <p id="upload_error">
+              File too large. Please upload a photo under 1MB.
+            </p>
+            <input
+              type="file"
+              id="image_upload"
+              class="image"
+              accept="image/*"
+              required />
+            <img id="avatar" src="" alt="Avatar" />
+            <div class="change-status-btn">
+              <button type="button" id="change_btn">change pic</button>
+              <button type="button" id="remove_btn">remove pic</button>
+            </div>
+          </label>
+          <!-- icon info -->
+          <h6>
+            <img src="./images/icon-info.svg" alt="" />
+            upload your photo(jpg or png max size:500kb)
+          </h6>
+          <!-- input name and label -->
+          <label for="user_name">full name</label>
+          <input id="user_name" type="text" class="full_name" required />
+          <!-- input mail and label -->
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            autocomplete="given-name"
+            class="no_focus"
+            placeholder="example@mail.com"
+            required />
+          <!-- input userName ,label -->
+          <label for="github_username">github username</label>
+          <input
+            id="github_username"
+            type="text"
+            class="no_focus"
+            placeholder="@your username"
+            required />
+          <!-- button -->
+          <button class="focus" id="gener_tick" type="submit">
+            generate my ticket
+          </button>
+        </form>
+      </section>
+      <!-- end form section -->
+
+      <!-- start the ticket section -->
+      <section class="ticket_section" id="ticket_section"></section>
+      <!-- end the ticket section -->
+    </main>
+    <footer>
+      Challenge by Frontend Mentor. Coded by <span>Ahmed Aboelyazeed</span>
+    </footer>
+    <script src="/main.js"></script>
+  </body>
+</html>

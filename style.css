@@ -1,0 +1,395 @@
+:root {
+  /* =========================
+     Primitive (Raw Colors)
+  ========================= */
+  --color-neutral-0: hsl(0, 0%, 100%);
+  --color-neutral-300: hsl(252, 6%, 83%);
+  --color-neutral-500: hsl(245, 15%, 58%);
+  --color-neutral-700: hsl(245, 19%, 35%);
+  --color-neutral-900: hsl(248, 70%, 10%);
+
+  --color-orange-500: hsl(7, 88%, 67%);
+  --color-orange-700: hsl(7, 71%, 60%);
+
+  /* =========================
+     Semantic (Usage)
+  ========================= */
+  --color-bg-primary: var(--color-neutral-0);
+  --color-bg-secondary: var(--color-neutral-300);
+
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-500);
+  --color-text-muted: var(--color-neutral-700);
+
+  --color-accent: var(--color-orange-500);
+  --color-accent-hover: var(--color-orange-700);
+
+  /* =========================
+     Gradients
+  ========================= */
+  --gradient-text-primary: linear-gradient(
+    to right,
+    hsl(7, 86%, 67%),
+    hsl(0, 0%, 100%)
+  );
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+html {
+  font-size: 62.5%;
+}
+
+ul {
+  list-style: none;
+}
+body {
+  background-color: var(--color-neutral-900);
+  background-image: url(images/background-desktop.png); /* The main background image */
+  /* min-height: 100vh; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Inconsolata", monospace;
+  position: relative;
+  /* overflow: hidden; */
+  z-index: 3;
+}
+header {
+  margin: 2rem 0 4rem;
+}
+/* design the decoration of the background */
+.bg-decorate {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+.left_circle {
+  position: absolute;
+  left: 2rem;
+  top: -8rem;
+  width: 15rem;
+  opacity: 0.7;
+  z-index: 3;
+}
+.right_circle {
+  position: absolute;
+  top: 60%;
+  right: 29%;
+  transform: translateY(-50%);
+  width: 15rem;
+  opacity: 0.4;
+  z-index: 3;
+}
+
+.line_bottom {
+  position: absolute;
+  bottom: 1%;
+  left: 0;
+  width: 70rem;
+}
+.line_top {
+  position: absolute;
+  top: 5%;
+  right: 0;
+  width: 50rem;
+}
+/* end of decoration */
+main {
+  position: relative;
+  z-index: 1;
+}
+/* desgin the main text */
+main .main_text h1 {
+  max-width: 55rem;
+  font-size: 4rem;
+  text-transform: capitalize;
+  color: var(--color-neutral-0);
+  font-weight: bolder;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  letter-spacing: -1;
+  margin: 0 auto;
+  text-align: center;
+}
+#upload_error{
+  display: none;
+}
+@media(max-width:768px){
+  main .main_text{
+    margin-bottom: 3rem;
+  }
+}
+@media (max-width: 768px) {
+  main .main_text h1 {
+    font-size: 3rem;
+    margin-bottom: 0.7rem;
+  }
+}
+main .main_text h2 {
+  font-size: 1.6rem;
+  color: var(--color-neutral-300);
+  font-weight: lighter;
+  word-spacing: 0.5rem;
+  margin-left: 2rem;
+}
+@media(max-width:768px){
+  main .main_text h2{
+    font-size: 2rem;
+    margin-left: 2.8rem;
+  }
+}
+
+/* end of main text */
+
+/* start the form */
+main form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 30rem;
+  margin: 0 auto;
+  text-align: center;
+}
+.form_section {
+}
+/*first input upload button  */
+main form .upload-btn input {
+  display: none;
+}
+main form .upload-btn {
+  border: 2px dashed var(--color-neutral-0);
+  background-color: var(--color-neutral-900);
+  height: auto;
+  padding: 2rem;
+  border-radius: 1.2rem;
+  position: relative;
+}
+main form .upload-btn span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem;
+  color: var(--color-neutral-500);
+  font-size: 1rem;
+  cursor: pointer;
+}
+main form .upload-btn span img {
+  background-color: var(--color-neutral-700);
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+main form .upload-btn .change-status-btn {
+  display: none;
+}
+#avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+main form label {
+  text-transform: capitalize;
+  font-size: 1.4rem;
+  color: var(--color-neutral-0);
+  margin-top: 1rem;
+  font-weight: 100;
+}
+main form h6 {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  color: var(--color-neutral-500);
+  font-size: 1rem;
+}
+main form input {
+  background-color: var(--color-neutral-900);
+  border: 1px solid var(--color-neutral-500);
+  border-radius: 1.2rem;
+  padding: 1rem;
+  color: var(--color-accent);
+}
+main form input[type="text"]:nth-of-type(1) {
+  cursor: pointer;
+}
+main form input:focus {
+  /* outline: none; */
+  caret-color: var(--color-accent);
+}
+main form input::placeholder {
+  color: var(--color-neutral-500);
+}
+.no_focus:focus {
+  outline: none;
+}
+main form button {
+  text-transform: capitalize;
+  background-color: var(--color-accent);
+  border: none;
+  padding: 1.2rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  border-radius: 1rem;
+  margin-top: 0.5rem;
+  transition: 0.3s;
+  cursor: pointer;
+}
+main form button:hover {
+  background-color: var(--color-accent-hover);
+  /* border: 1px solid black; */
+  outline: 1px solid wheat;
+}
+
+.spotlight {
+  position: absolute;
+  /* Position it where the form is */
+  top: 90%;
+  left: 80%;
+  transform: translate(-80%, -90%);
+
+  /* Size of the light wash */
+  width: 40rem;
+  height: 40rem;
+
+  /* Use a very soft white/blue-white */
+  background-color: rgba(255, 255, 255, 0.1);
+
+  /* The high blur creates the "light" effect */
+  filter: blur(1000px);
+  border-radius: 50%;
+
+  z-index: 8;
+  pointer-events: none;
+}
+/* ticket section */
+.ticket_section {
+  color: white;
+  text-align: center;
+  display: none;
+}
+.ticket_section .ticket-header h1 {
+  max-width: 55rem;
+  font-size: 4.3rem;
+  text-transform: capitalize;
+  color: var(--color-neutral-0);
+  font-weight: bolder;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  letter-spacing: -1;
+  margin: 0 auto;
+  text-align: center;
+}
+.ticket_section .ticket-header h2 {
+  max-width: 40rem;
+  font-size: 3.6rem;
+  text-transform: capitalize;
+  color: var(--color-neutral-0);
+  font-weight: bolder;
+  line-height: 1.2;
+  letter-spacing: -1;
+  margin: 0 auto;
+  text-align: center;
+}
+.ticket_section .ticket-header h3 {
+  color: var(--color-text-secondary);
+  margin: 3rem;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+.ticket_section .ticket-header .mail {
+  color: var(--color-accent);
+}
+.ticket_design {
+  background-image: url(./images/pattern-ticket.svg);
+  height: 25rem;
+  width: 55rem;
+  background-size: cover;
+  margin: 0 auto;
+  position: relative;
+  padding: 2rem;
+}
+@media (max-width: 768px) {
+  .ticket_design {
+    width: 35rem;
+    height: 17rem;
+  }
+}
+.ticket_design .logo {
+  position: absolute;
+  left: 1rem;
+  top: 2.7rem;
+  width: 4rem;
+}
+.ticket_design .date {
+  text-align: center;
+}
+.ticket_design .ticket-details {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  left: 7rem;
+  gap: 1rem;
+}
+.ticket-details h1 {
+  font-size: 3rem;
+}
+.ticket-details h3 {
+  color: var(--color-neutral-500);
+}
+.ticket_design .info {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: flex;
+}
+.ticket_design .info .ticket-user-info {
+  display: flex;
+  flex-direction: column;
+  margin: 0 1rem;
+  justify-content: center;
+}
+.ticket_design .info .ticket-user-info h2:first-of-type {
+  font-size: 2.4rem;
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+.ticket_design .info .ticket-user-info h2:last-of-type {
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  color: var(--color-neutral-500);
+}
+.ticket_design .avatar {
+  width: 6rem;
+  border-radius: 1rem;
+}
+.ticket_number {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: rotate(90deg);
+  font-size: 3rem;
+  color: var(--color-neutral-500);
+}
+footer {
+  color: white;
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+footer span {
+  color: var(--color-accent);
+  font-size: 1.6rem;
+}
